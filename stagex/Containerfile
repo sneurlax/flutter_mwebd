@@ -1,0 +1,25 @@
+FROM stagex/pallet-cgo AS build
+ARG VERSION
+ADD fetch/mwebd-wrapper-${VERSION}.tar.gz /
+WORKDIR /mwebd-wrapper-${VERSION}
+ENV CGO_ENABLED=1
+ENV GOFLAGS=-trimpath
+ENV SOURCE_DATE_EPOCH=1
+RUN go mod download
+ENV GOPROXY=off
+RUN --network=none <<-EOF
+	set -eu
+	go build \
+		-trimpath \
+		-buildvcs=false \
+		-ldflags=-buildid= \
+		-buildmode=c-shared \
+		-o libmwebd.so \
+		.
+	install -Dm755 libmwebd.so /rootfs/usr/lib/libmwebd.so
+	install -Dm644 libmwebd.h /rootfs/usr/include/libmwebd.h
+	install -Dm644 LICENSE /rootfs/usr/share/licenses/stack-wallet-mwebd/LICENSE
+EOF
+
+FROM stagex/core-filesystem AS package
+COPY --from=build /rootfs/ /

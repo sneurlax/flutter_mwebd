@@ -1,0 +1,11 @@
+[package]
+name = "stack-wallet-mwebd"
+version = "8556b286868556306bcaf887a9b96433471be520"
+description = "Native MWEB daemon library used by Stack Wallet"
+license = "GPL-3.0-only"
+website = "https://github.com/cypherstack/mwebd-wrapper"
+
+[sources.mwebd-wrapper]
+hash = "f3bb1780849a32df857eac7835a77fe92c065a12c30faaeef9d4f65a4c4e65bc"
+file = "mwebd-wrapper-{version}.tar.gz"
+mirrors = ["https://github.com/cypherstack/mwebd-wrapper/archive/{version}.tar.gz"]
