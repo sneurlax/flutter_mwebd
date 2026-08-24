@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "mwebd-wrapper": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763997785,
+        "narHash": "sha256-Gd1rmUsAHHDJMPnHLcFZR1BmNu7ppp8tA9dDSBYjhTM=",
+        "ref": "refs/heads/main",
+        "rev": "8556b286868556306bcaf887a9b96433471be520",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://github.com/cypherstack/mwebd-wrapper"
+      },
+      "original": {
+        "rev": "8556b286868556306bcaf887a9b96433471be520",
+        "type": "git",
+        "url": "https://github.com/cypherstack/mwebd-wrapper"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1787498568,
+        "narHash": "sha256-9i/VTdusq/+NM/tz+J1Re+ojkMB8MBf0QshnYfzHz30=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "56c02bc00adcf003215cc4bd996d6efaf4cff188",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "mwebd-wrapper": "mwebd-wrapper",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
